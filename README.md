@@ -126,3 +126,31 @@ Latest report ([docs/eval_report.md](docs/eval_report.md)):
 
 - **Render:** Connect this repo and deploy via [render.yaml](render.yaml) (multi-stage Docker build serving FastAPI + `frontend/dist` from one service).
 - **Railway / Docker:** Deploy directly from [Dockerfile](Dockerfile) (`PORT` honored automatically).
+
+For a deeper system diagram, database schema, and engineering trade-offs, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+---
+
+## Feature Status
+
+- [x] **M1 Discovery:** Grounded 2-page pilot charter in [docs/discovery.md](docs/discovery.md)
+- [x] **M2 Resilient TMS Client:** Dynamic multi-tenant keys, <=25 RPM per-key limiter, `Retry-After` + exponential backoff/jitter, full pagination, `Idempotency-Key` + Read-Before-Retry dedupe
+- [x] **M3 Multilingual Agent:** Deterministic FSM, Gemini structured JSON extraction (`store=False`), EN / Hindi / Hinglish / Tamil / Tanglish native-script replies, IST non-Sunday slot rules, Confirmation Gate
+- [x] **M4 Write-Back & Timeline:** Idempotent TMS writes + PII-safe `timeline_events` audit log + single-reminder cap
+- [x] **M5 Ops Console & Simulator:** React (Vite + Tailwind) 3-pane Ops Console, KPI strip, Human Takeover lock, manual replies, WhatsApp-style simulator
+- [x] **M6 Safety & Compliance:** Reversible `PIIVault`, pre-LLM opt-out (`STOP` / `UNSUBSCRIBE` / `நிறுத்து` / `रुको`), post-LLM promise blocker
+- [x] **G1 Eval Harness:** 300-conversation replay runner ([docs/eval_report.md](docs/eval_report.md)) — offline replay 300/300; live Gemini run pending local `GEMINI_API_KEY`
+- [x] **G2 Brand Config:** Per-brand tone, allowed actions, reminder caps, and supported languages drawer + APIs
+- [x] **Bonus Features:** Native Tamil/Hindi script matching + live Indian pincode serviceability lookup (`api.postalpincode.in` + LRU cache + TMS check)
+- [x] **Eval Hooks & Deployment:** `ENABLE_EVAL_HOOKS`-gated `/api/eval/*`, multi-stage `Dockerfile`, `render.yaml`, deployed live on Render
+- [ ] **Post-Pilot (Non-Scope):** Live Meta WABA / BSP templates, managed Postgres persistence, SSO/RBAC
+
+---
+
+## AI Usage Log
+
+This repository was built using AI-assisted Forward Deployed Engineering (Google Antigravity / Gemini) with human review at every phase:
+
+- **Phase 1 (Discovery & TMS Client):** Parsed `pilot_pack/` briefs/transcripts/datasets, probed live TMS sandbox schemas, authored `docs/discovery.md`, SQLAlchemy models, `backend/tms_client.py`, and 9 unit tests.
+- **Phase 2 (Safety, Agent & Eval Hooks):** Built `backend/safety.py` (fixed two real regex/vault bugs caught by tests — multi-turn known-name masking and street-unit anchoring), `backend/pincode.py`, `backend/agent.py`, `backend/routes/eval.py`, and 12 tests; verified 55/55 PII masking on `address_update` samples.
+- **Phase 3 (Ops Console, Eval Harness & Deploy):** Built `backend/routes/ops.py`, React + Tailwind Ops Console & WhatsApp Simulator, 300-chat `backend/eval_harness.py`, `Dockerfile`, `render.yaml`, `README.md`, and `ARCHITECTURE.md`; verified 24/24 `pytest` tests, Vite build, secret scan (0 hits), live TMS opt-out round-trip, and Render deployment (`dep` live).
