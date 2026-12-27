@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: dellivery-rescue
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+      - key: TMS_BASE_URL
+        value: https://d2fx6o52qv8n2b.cloudfront.net
+      - key: TMS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: DATABASE_URL
+        value: sqlite:///./dellivery_rescue.db
+      - key: SESSION_ENCRYPTION_KEY
+        sync: false
